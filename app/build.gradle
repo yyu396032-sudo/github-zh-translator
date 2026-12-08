@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.ghzh.translator'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.ghzh.translator"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // LSPosed 模块用 debug 签名即可安装；需要长期升级再换正式 keystore
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    // Xposed API 仅在编译期需要，运行时由 LSPosed 框架提供
+    compileOnly 'de.robv.android.xposed:api:82'
+}

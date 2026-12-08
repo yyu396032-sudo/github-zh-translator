@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- LSPosed 默认作用域：只勾选 GitHub 官方 App，避免影响其他应用 -->
+    <string-array name="xposed_scope">
+        <item>com.github.android</item>
+    </string-array>
+</resources>
